@@ -1,6 +1,6 @@
 import fs from 'fs-extra';
 import path from 'path';
-import type { Answers } from '../types/answers.js';
+import type { Answers, Orm } from '../types/answers.js';
 
 export async function generatepackage(pathName: string, answer: Answers) {
   const { projectName, language, module } = answer;
@@ -22,6 +22,14 @@ export async function generatepackage(pathName: string, answer: Answers) {
   };
 
   language === 'typescript' && (content.scripts.build = 'tsc');
+
+  if (answer.orm === 'prisma') {
+    content.scripts['db:generate'] = 'prisma generate';
+    content.scripts['db:migrate'] = 'prisma migrate dev';
+  } else if (answer.orm === 'drizzle') {
+    content.scripts['db:generate'] = 'drizzle-kit generate';
+    content.scripts['db:migrate'] = 'drizzle-kit migrate dev';
+  }
 
   fs.writeJSON(path.join(pathName, 'package.json'), content, { spaces: 2 });
 }

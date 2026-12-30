@@ -1,5 +1,6 @@
 import boxen from 'boxen';
 import chalk from 'chalk';
+import type { Orm } from '../../types/answers.js';
 
 const runCommand = (packageManager: 'npm' | 'pnpm' | 'yarn') =>
   packageManager === 'npm' ? 'npm run dev' : packageManager === 'yarn' ? 'yarn dev' : 'pnpm dev';
@@ -28,9 +29,17 @@ ${chalk.cyan('Next steps:')}
   );
 };
 
-export const prismalog = () => {
+export const Databaselog = (orm: Orm) => {
+  if (orm == 'prisma') {
+    prisma();
+  } else if (orm === 'drizzle') {
+    drizzle();
+  }
+};
+
+const prisma = () => {
   const prismaBox = `
-${chalk.magenta.bold('Prisma Setup')}
+${chalk.magenta.bold(`Prisma Setup`)}
 
 ${chalk.white('If new database:')}
   ${chalk.yellow('npx prisma migrate dev --name init')}
@@ -49,5 +58,23 @@ ${chalk.white('\nIf existing database:')}
   );
 };
 
+const drizzle = () => {
+  const Box = `
+${chalk.magenta.bold(`Drizzle Setup`)}
 
- 
+${chalk.white('If new database:')}
+  ${chalk.yellow('npx drizzle-kit migrate')}
+
+${chalk.white('\nIf existing database:')}
+  ${chalk.yellow('npx drizzle-kit pull')}
+  ${chalk.yellow('npx drizzle-kit generate')}
+`;
+
+  console.log(
+    boxen(Box, {
+      padding: 1,
+      borderStyle: 'round',
+      borderColor: 'magenta',
+    }),
+  );
+};

@@ -1,5 +1,6 @@
 import type { Answers } from '../../types/answers.js';
 import fs from 'fs-extra';
+import prettier from "prettier";
 import path from 'path';
 import { generateIndex } from './files/index.file.js';
 import { appfile } from './files/app.file.js';
@@ -55,7 +56,21 @@ async function mvc(answer: Answers, pathName: string) {
     files.push({ name: 'config/logger', content: generateLogger(module, language, logger) });
 
   for (let file of files) {
-    await fs.writeFile(path.join(pathName, `src/${file.name}.${ext}`), file.content);
+
+    // await fs.writeFile(path.join(pathName, `src/${file.name}.${ext}`), file.content);
+
+    const filePath = path.join(pathName, "src", `${file.name}.${ext}`);
+
+    // Create directory if it doesn't exist
+    await fs.ensureDir(path.dirname(filePath));
+
+    // Format content before writing
+    const formatted = await prettier.format(file.content, {
+      parser: ext === "ts" ? "typescript" : "babel",
+    });
+
+    // Write formatted content
+    await fs.writeFile(filePath, formatted, "utf-8");
   }
 }
 

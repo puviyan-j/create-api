@@ -1,12 +1,14 @@
 {
   "name": "create-api-starter-cli",
-  "version": "1.0.8",
+  "version": "1.0.10",
   "description": "Generate production-ready Node.js APIs (Express, NestJS) with TypeScript, validation, database integration, logging, and scalable architecture.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsup",
     "dev": "tsx bin/cli.ts",
+    "prestart": "npm run build",
+    "start": "node dist/bin/cli.js",
     "format": "prettier --write ./src/**/*",
     "deploy": "npm publish --access public"
   },
@@ -33,7 +35,8 @@
     "fs-extra": "^11.3.5",
     "gradient-string": "^3.0.0",
     "inquirer": "^14.0.2",
-    "ora": "^9.4.0"
+    "ora": "^9.4.0",
+    "prettier": "^3.10.2"
   },
   "engines": {
     "node": ">=18"
@@ -49,7 +52,6 @@
     "@types/node": "^25.9.1",
     "eslint": "^10.6.0",
     "globals": "^17.7.0",
-    "prettier": "^3.9.4",
     "tsup": "^8.5.1",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",

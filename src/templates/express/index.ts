@@ -7,7 +7,7 @@ import { confirm } from '@inquirer/prompts';
 import ora from 'ora';
 import { packageManagers } from '../../utils.js';
 import { createdatabase } from './files/database/index.js';
-import { lastlog, prismalog } from './utils.js';
+import { lastlog, Databaselog } from './utils.js';
 
 export async function expressTemplate(answer: Answers, projectPath: string) {
   const { language, architecture, packageManager, projectName, database } = answer;
@@ -22,13 +22,14 @@ export async function expressTemplate(answer: Answers, projectPath: string) {
 
   const installdep = await confirm({ message: 'Install dependencies', default: false });
 
-  prismalog();
+  Databaselog(answer.orm);
 
   if (language === 'typescript') await generatetsconfigfile(projectPath);
 
   if (installdep) {
     await installdependencies(projectPath, answer);
   }
+
   lastlog(projectName, packageManager, installdep);
 }
 
@@ -52,12 +53,16 @@ async function installdependencies(projectPath: string, answer: Answers) {
     if (orm !== 'none') {
       dependencies.push(orm);
     }
-  }
-
-  if (database === 'postgresql') {
+  } else if (database === 'postgresql') {
     if (orm === 'prisma') {
       dependencies.push('@prisma/client', '@prisma/adapter-pg', 'pg');
       devdependencies.push('prisma');
+      if (language === 'typescript') {
+        devdependencies.push('@types/pg');
+      }
+    } else if (orm === 'drizzle') {
+      dependencies.push('drizzle-orm', 'pg');
+      devdependencies.push('drizzle-kit');
       if (language === 'typescript') {
         devdependencies.push('@types/pg');
       }

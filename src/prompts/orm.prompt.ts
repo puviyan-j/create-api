@@ -25,10 +25,10 @@ export async function ormPrompt(database: string) {
             name: 'Prisma',
             value: 'prisma',
           },
-          // {
-          //         name: "Drizzle",
-          //         value: "drizzle",
-          // },
+          {
+                  name: "Drizzle",
+                  value: "drizzle",
+          },
           // {
           //         name: "Sequelize",
           //         value: "sequelize",
@@ -48,10 +48,10 @@ export async function ormPrompt(database: string) {
             name: 'Prisma',
             value: 'prisma',
           },
-          // {
-          //         name: "Drizzle",
-          //         value: "drizzle",
-          // },
+          {
+                  name: "Drizzle",
+                  value: "drizzle",
+          },
           // {
           //         name: "Sequelize",
           //         value: "sequelize",

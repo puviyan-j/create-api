@@ -2,3 +2,4 @@ node_modules/
 dist
 .npmrc
 .api-starter-cli.json 
+!npmrc.example
